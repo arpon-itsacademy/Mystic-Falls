@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../**/*.jsx';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+}
+
+:root {
+    --mf-primary: #14532d;
+    --mf-accent: #b45309;
+    --mf-surface: #fafaf8;
+}
+
+.font-heading {
+    font-family: var(--mf-heading-font, 'Cormorant Garamond', Georgia, serif);
+}
+
+.font-body {
+    font-family: var(--mf-body-font, 'Plus Jakarta Sans', system-ui, sans-serif);
+}

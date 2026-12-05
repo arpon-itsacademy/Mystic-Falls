@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    Options -Indexes
+    RewriteEngine On
+
+    # Deny access to dotfiles, Laravel internals, and config/build manifests
+    RewriteRule ^(\.env|\.git|\.github|app|bootstrap|config|database|resources|routes|storage|tests|vendor|artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|README\.md)($|/) - [F,L,NC]
+
+    # Forward all public web requests into Laravel's public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
