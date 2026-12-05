@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -12,8 +13,12 @@ use Inertia\Response;
 
 class AuthController extends Controller
 {
-    public function create(): Response
+    public function create(): Response|RedirectResponse
     {
+        if (! User::query()->exists()) {
+            return redirect()->route('admin.setup');
+        }
+
         return Inertia::render('Admin/Auth/Login');
     }
 

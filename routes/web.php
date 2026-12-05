@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PricingRuleController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\SetupController;
 use App\Http\Controllers\Admin\SmsConfigurationController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\DeployHookController;
@@ -42,6 +43,8 @@ Route::get('/booking/{reference}', [PublicBookingController::class, 'confirmatio
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
+        Route::get('/setup', [SetupController::class, 'create'])->name('setup');
+        Route::post('/setup', [SetupController::class, 'store'])->name('setup.store');
         Route::get('/login', [AuthController::class, 'create'])->name('login');
         Route::post('/login', [AuthController::class, 'store'])->name('login.store');
     });

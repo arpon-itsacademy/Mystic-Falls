@@ -168,4 +168,30 @@ class Phase1AuthAndSettingsTest extends TestCase
             'is_active' => 1,
         ]);
     }
+
+    public function test_first_time_admin_setup_works_only_when_no_users_exist(): void
+    {
+        $this->get(route('admin.login'))->assertRedirect(route('admin.setup'));
+
+        $this->post(route('admin.setup.store'), [
+            'name' => 'First Owner',
+            'email' => 'owner@mysticfallsbd.com',
+            'password' => 'OwnerPass#2026',
+            'password_confirmation' => 'OwnerPass#2026',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'owner@mysticfallsbd.com',
+            'role' => User::ROLE_ADMINISTRATOR,
+        ]);
+
+        // Once a user exists, setup endpoint rejects further requests
+        auth()->logout();
+        $this->post(route('admin.setup.store'), [
+            'name' => 'Second',
+            'email' => 'second@mysticfallsbd.com',
+            'password' => 'OwnerPass#2026',
+            'password_confirmation' => 'OwnerPass#2026',
+        ])->assertNotFound();
+    }
 }
