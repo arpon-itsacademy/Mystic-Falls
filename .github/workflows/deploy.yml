@@ -60,6 +60,8 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 3
           set net:timeout 30
+          set cmd:fail-exit false
+          glob -a rm -f /bootstrap/cache/*.php
           set cmd:fail-exit true
           mirror -R --parallel=4 --no-perms \
             --exclude ^\.git \
@@ -83,7 +85,7 @@ jobs:
             curl --fail-with-body --silent --show-error -X POST \
               -H "X-Deploy-Token: $DEPLOY_WEBHOOK_TOKEN" \
               -H "Accept: application/json" \
-              "https://mysticfallsbd.com/_deploy/run"
+              "https://mysticfallsbd.com/deploy-hook.php"
           else
             echo "DEPLOY_WEBHOOK_TOKEN not set; skipping remote migration hook."
           fi

@@ -42,6 +42,9 @@ class DeployHookController extends Controller
         Artisan::call('view:clear');
         $log['view_clear'] = trim(Artisan::output());
 
+        Artisan::call('package:discover', ['--ansi' => true]);
+        $log['package_discover'] = trim(Artisan::output());
+
         Artisan::call('migrate', ['--force' => true]);
         $log['migrate'] = trim(Artisan::output());
 
