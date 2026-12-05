@@ -14,7 +14,6 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SetupController;
 use App\Http\Controllers\Admin\SmsConfigurationController;
 use App\Http\Controllers\Admin\UserController;
-use App\Http\Controllers\DeployHookController;
 use App\Http\Controllers\MediaServeController;
 use App\Http\Controllers\Public\BookingController as PublicBookingController;
 use App\Http\Controllers\Public\PageController as PublicPageController;
@@ -30,7 +29,6 @@ Route::get('/faq', [PublicPageController::class, 'faq'])->name('public.faq');
 Route::get('/contact', [PublicPageController::class, 'contact'])->name('public.contact');
 Route::get('/p/{slug}', [PublicPageController::class, 'show'])->name('public.cms.page');
 Route::get('/media/file/{mediaItem}', [MediaServeController::class, 'show'])->name('media.serve');
-Route::post('/_deploy/run', DeployHookController::class)->name('deploy.hook');
 
 // Public Availability & Guest Booking (Phase 3)
 Route::get('/availability', [PublicBookingController::class, 'index'])->name('public.availability');

@@ -7,6 +7,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schema;
+use ZipArchive;
 
 class DeployHookController extends Controller
 {
@@ -20,6 +21,17 @@ class DeployHookController extends Controller
         }
 
         $log = [];
+
+        $vendorZip = base_path('vendor.zip');
+        if (is_file($vendorZip) && class_exists(ZipArchive::class)) {
+            $zip = new ZipArchive();
+            if ($zip->open($vendorZip) === true) {
+                $zip->extractTo(base_path());
+                $zip->close();
+                @unlink($vendorZip);
+                $log['vendor_extract'] = 'Extracted vendor.zip';
+            }
+        }
 
         Artisan::call('config:clear');
         $log['config_clear'] = trim(Artisan::output());
